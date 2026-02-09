@@ -5,6 +5,7 @@ import '../../theme/app_theme.dart';
 import '../../utils/app_state.dart';
 import '../../models/course.dart';
 import '../course/course_detail_screen.dart';
+import '../../widgets/home_sections.dart';
 
 class StudentDashboard extends StatelessWidget {
   const StudentDashboard({super.key});
@@ -24,6 +25,10 @@ class StudentDashboard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildHeader(user),
+              const SearchBarSection(),
+              const PromotionalBanner(),
+              const SizedBox(height: AppTheme.spacingXL),
+              const CategorySection(),
               const SizedBox(height: AppTheme.spacingXL),
               _buildStats(appState),
               const SizedBox(height: AppTheme.spacingXL),

@@ -250,6 +250,22 @@ const updateProgress = async (req, res, next) => {
     }
 };
 
+// @desc    Get all enrollments (Admin only)
+// @route   GET /api/courses/admin/enrollments
+// @access  Private/Admin
+const getAllEnrollments = async (req, res, next) => {
+    try {
+        const enrollments = await Enrollment.find()
+            .populate('student', 'name email avatar')
+            .populate('course', 'title price thumbnail')
+            .sort('-enrolledAt');
+
+        res.status(200).json(enrollments);
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
     getCourses,
     getCourseById,
@@ -258,5 +274,6 @@ module.exports = {
     deleteCourse,
     enrollCourse,
     getMyCourses,
-    updateProgress
+    updateProgress,
+    getAllEnrollments
 };

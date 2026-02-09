@@ -21,12 +21,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   final List<PaymentProvider> _providers = [
     PaymentProvider(
-      id: 'be',
-      name: 'BE',
-      icon: '🏦',
-      description: 'abdiwahab',
-    ),
-    PaymentProvider(
       id: 'hormuud',
       name: 'Hormuud',
       icon: '💳',
@@ -132,66 +126,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
               itemBuilder: (context, index) {
                 final provider = _providers[index];
                 final isSelected = _selectedProvider == provider.id;
-
-                if (provider.id == 'be') {
-                  return Card(
-                    elevation: isSelected ? 4 : 1,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppTheme.radiusL),
-                      side: BorderSide(
-                        color: isSelected
-                            ? AppTheme.primaryColor
-                            : Colors.transparent,
-                        width: 2,
-                      ),
-                    ),
-                    margin: const EdgeInsets.only(bottom: 12),
-                    child: InkWell(
-                      onTap: () =>
-                          setState(() => _selectedProvider = provider.id),
-                      borderRadius: BorderRadius.circular(AppTheme.radiusL),
-                      child: Padding(
-                        padding: const EdgeInsets.all(AppTheme.spacingM),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 60,
-                              height: 60,
-                              decoration: BoxDecoration(
-                                color: AppTheme.surfaceColor,
-                                borderRadius:
-                                    BorderRadius.circular(AppTheme.radiusM),
-                              ),
-                              child: const Center(
-                                child: Text('🇸🇴',
-                                    style: TextStyle(fontSize: 32)),
-                              ),
-                            ),
-                            const SizedBox(width: 16),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    provider.name,
-                                    style: AppTheme.heading3,
-                                  ),
-                                  Text(
-                                    provider.description,
-                                    style: AppTheme.bodySmall,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            if (isSelected)
-                              const Icon(Icons.check_circle,
-                                  color: AppTheme.primaryColor)
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                }
 
                 return Card(
                   margin: const EdgeInsets.only(bottom: 12),

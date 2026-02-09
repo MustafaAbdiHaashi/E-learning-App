@@ -27,9 +27,11 @@ class CourseImage extends StatelessWidget {
         return _buildPlaceholder();
       }
     } else if (thumbnail.startsWith('http')) {
-      // In a real app we'd use Image.network, but for this demo
-      // where we have broken links, we use a placeholder icon.
-      return _buildPlaceholder();
+      return Image.network(
+        thumbnail,
+        fit: fit,
+        errorBuilder: (context, error, stackTrace) => _buildPlaceholder(),
+      );
     } else {
       // It's likely an emoji
       return Center(

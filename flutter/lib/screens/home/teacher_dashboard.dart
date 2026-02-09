@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../widgets/course_image.dart';
 import 'package:provider/provider.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/app_state.dart';
@@ -6,9 +7,31 @@ import '../../models/course.dart';
 import '../course/course_detail_screen.dart';
 import '../teacher/add_course_screen.dart';
 import '../chat/conversation_list_screen.dart';
+import '../../widgets/home_sections.dart';
 
-class TeacherDashboard extends StatelessWidget {
+class TeacherDashboard extends StatefulWidget {
   const TeacherDashboard({super.key});
+
+  @override
+  State<TeacherDashboard> createState() => _TeacherDashboardState();
+}
+
+class _TeacherDashboardState extends State<TeacherDashboard> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _refreshData();
+    });
+  }
+
+  Future<void> _refreshData() async {
+    final appState = Provider.of<AppState>(context, listen: false);
+    await Future.wait([
+      appState.fetchAllCourses(),
+      // Add other relevant fetches for teacher if any (e.g. notifications, messages)
+    ]);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -21,33 +44,45 @@ class TeacherDashboard extends StatelessWidget {
     // Stats calculation
     int totalStudents = 0;
     double totalRating = 0;
+    int ratedCourses = 0;
     for (var c in myCourses) {
       totalStudents += c.studentCount;
-      totalRating += c.rating;
+      if (c.rating > 0) {
+        totalRating += c.rating;
+        ratedCourses++;
+      }
     }
-    double avgRating = myCourses.isEmpty ? 0 : totalRating / myCourses.length;
+    double avgRating = ratedCourses == 0 ? 0 : totalRating / ratedCourses;
 
     return Scaffold(
       backgroundColor: AppTheme.backgroundColor,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppTheme.spacingL),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildHeader(context, user),
-              const SizedBox(height: AppTheme.spacingXL),
-              _buildStats(myCourses.length, totalStudents, avgRating),
-              const SizedBox(height: AppTheme.spacingXL),
-              _buildSectionLabel('My Uploaded Courses', () {
-                // Navigate to more if needed
-              }),
-              const SizedBox(height: AppTheme.spacingM),
-              if (myCourses.isEmpty)
-                _buildEmptyState(context)
-              else
-                _buildCourseGrid(context, myCourses),
-            ],
+      body: RefreshIndicator(
+        onRefresh: _refreshData,
+        child: SafeArea(
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.all(AppTheme.spacingL),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildHeader(context, user),
+                const SearchBarSection(),
+                const PromotionalBanner(),
+                const SizedBox(height: AppTheme.spacingXL),
+                const CategorySection(),
+                const SizedBox(height: AppTheme.spacingXL),
+                _buildStats(myCourses.length, totalStudents, avgRating),
+                const SizedBox(height: AppTheme.spacingXL),
+                _buildSectionLabel('My Uploaded Courses', () {
+                  // Navigate to more if needed
+                }),
+                const SizedBox(height: AppTheme.spacingM),
+                if (myCourses.isEmpty)
+                  _buildEmptyState(context)
+                else
+                  _buildCourseGrid(context, myCourses),
+              ],
+            ),
           ),
         ),
       ),
@@ -97,7 +132,9 @@ class TeacherDashboard extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         IconButton(
-          onPressed: () {},
+          onPressed: () {
+            _refreshData();
+          },
           icon: const Icon(Icons.analytics_outlined),
           style: IconButton.styleFrom(
             backgroundColor: AppTheme.cardColor,
@@ -108,16 +145,19 @@ class TeacherDashboard extends StatelessWidget {
   }
 
   Widget _buildStats(int courseCount, int studentCount, double avgRating) {
+    String studentDisplay;
+    if (studentCount >= 1000) {
+      studentDisplay = '${(studentCount / 1000).toStringAsFixed(1)}k';
+    } else {
+      studentDisplay = studentCount.toString();
+    }
+
     return Row(
       children: [
         _buildStatCard('Courses', courseCount.toString(), Icons.library_books,
             Colors.blue),
         const SizedBox(width: AppTheme.spacingM),
-        _buildStatCard(
-            'Students',
-            '${(studentCount / 1000).toStringAsFixed(1)}k',
-            Icons.people,
-            Colors.orange),
+        _buildStatCard('Students', studentDisplay, Icons.people, Colors.orange),
         const SizedBox(width: AppTheme.spacingM),
         _buildStatCard(
             'Rating', avgRating.toStringAsFixed(1), Icons.star, Colors.amber),
@@ -197,9 +237,13 @@ class TeacherDashboard extends StatelessWidget {
                 color: AppTheme.infoColor.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(AppTheme.radiusM),
               ),
-              child: Center(
-                  child: Text(course.thumbnail,
-                      style: const TextStyle(fontSize: 30))),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(AppTheme.radiusM),
+                child: CourseImage(
+                  thumbnail: course.thumbnail,
+                  iconSize: 30,
+                ),
+              ),
             ),
             title: Text(course.title,
                 style:

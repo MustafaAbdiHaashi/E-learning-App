@@ -359,6 +359,7 @@ class AppState extends ChangeNotifier {
   }
 
   List<Enrollment> _myEnrollments = []; // Real enrollment data
+  List<Enrollment> _allEnrollments = []; // Admin view of all platform activity
   List<Course> _allCourses =
       _getMockCourses(); // Initially mock, will be updated from server
 
@@ -368,6 +369,7 @@ class AppState extends ChangeNotifier {
           2]; // Fallback to a mock student if null for safety in some UI parts, but isLoggedIn should be checked first
   List<UserProfile> get allUsers => _allUsers;
   List<Enrollment> get myEnrollments => _myEnrollments;
+  List<Enrollment> get allEnrollments => _allEnrollments;
   List<Course> get enrolledCourses => _myEnrollments.map((e) {
         return e.course.copyWith(
           progress: e.progress / 100.0,
@@ -382,6 +384,29 @@ class AppState extends ChangeNotifier {
 
   List<Enrollment> get completedEnrollments =>
       _myEnrollments.where((e) => e.status == 'completed').toList();
+
+  List<CourseCategory> get categories {
+    final List<CourseCategory> baseCategories = [
+      CourseCategory(id: '1', name: 'Design', icon: '🎨', courseCount: 0),
+      CourseCategory(id: '2', name: 'Development', icon: '💻', courseCount: 0),
+      CourseCategory(id: '3', name: 'Business', icon: '💼', courseCount: 0),
+      CourseCategory(id: '4', name: 'Marketing', icon: '📊', courseCount: 0),
+      CourseCategory(id: '5', name: 'Photography', icon: '📷', courseCount: 0),
+      CourseCategory(id: '6', name: 'Music', icon: '🎵', courseCount: 0),
+    ];
+
+    return baseCategories.map((cat) {
+      final count = _allCourses
+          .where((c) => c.category.toLowerCase() == cat.name.toLowerCase())
+          .length;
+      return CourseCategory(
+        id: cat.id,
+        name: cat.name,
+        icon: cat.icon,
+        courseCount: count,
+      );
+    }).toList();
+  }
 
   List<Course> get ongoingCourses => _myEnrollments
       .where((e) => e.status == 'ongoing')
@@ -433,6 +458,9 @@ class AppState extends ChangeNotifier {
             favoriteCourses: [],
             enrolledCourses:
                 List<String>.from(userData['enrolledCourses'] ?? []),
+            createdAt: userData['createdAt'] != null
+                ? DateTime.parse(userData['createdAt'])
+                : null,
           ));
         }
 
@@ -444,6 +472,44 @@ class AppState extends ChangeNotifier {
     } catch (e) {
       debugPrint('Error fetching users: $e');
       rethrow;
+    }
+  }
+
+  Future<void> fetchAllEnrollments() async {
+    if (_userProfile?.role != UserRole.admin) return;
+
+    try {
+      final response = await http.get(
+        Uri.parse('$_baseUrl/courses/admin/enrollments'),
+        headers: {
+          if (_token != null) 'Authorization': 'Bearer $_token',
+        },
+      );
+
+      if (response.statusCode == 200) {
+        final List<dynamic> data = jsonDecode(response.body);
+        _allEnrollments = data.map((json) {
+          final courseJson = json['course'];
+          final studentJson = json['student'];
+          return Enrollment(
+            id: json['_id'],
+            status: json['status'],
+            progress: json['progress'],
+            completedLessons: List<String>.from(json['completedLessons'] ?? []),
+            enrolledAt: DateTime.parse(json['enrolledAt']),
+            completedAt: json['completedAt'] != null
+                ? DateTime.parse(json['completedAt'])
+                : null,
+            course: _courseFromBackend(courseJson),
+            studentName: studentJson?['name'] ?? 'Student',
+            studentAvatar: studentJson?['avatar'] ?? '👤',
+          );
+        }).toList();
+        notifyListeners();
+        debugPrint('Fetched ${_allEnrollments.length} enrollments for admin');
+      }
+    } catch (e) {
+      debugPrint('Error fetching all enrollments: $e');
     }
   }
 
@@ -881,6 +947,7 @@ class AppState extends ChangeNotifier {
         if (response.statusCode == 200) {
           // Success! Sync real data from server
           await fetchMyCourses();
+          await fetchAllCourses();
         } else {
           // Revert on failure
           _userProfile = previousProfile;
@@ -1079,6 +1146,8 @@ class AppState extends ChangeNotifier {
               }).toList() ??
               [],
       reviews: [],
+      createdAt:
+          json['createdAt'] != null ? DateTime.parse(json['createdAt']) : null,
     );
   }
 
@@ -1316,18 +1385,6 @@ class AppState extends ChangeNotifier {
         ],
         reviews: [],
       ),
-    ];
-  }
-
-  static List<CourseCategory> getMockCategories() {
-    return [
-      CourseCategory(id: '1', name: 'Design', icon: '🎨', courseCount: 120),
-      CourseCategory(
-          id: '2', name: 'Development', icon: '💻', courseCount: 250),
-      CourseCategory(id: '3', name: 'Business', icon: '💼', courseCount: 180),
-      CourseCategory(id: '4', name: 'Marketing', icon: '📊', courseCount: 95),
-      CourseCategory(id: '5', name: 'Photography', icon: '📷', courseCount: 75),
-      CourseCategory(id: '6', name: 'Music', icon: '🎵', courseCount: 60),
     ];
   }
 

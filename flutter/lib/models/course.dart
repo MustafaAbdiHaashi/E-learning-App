@@ -21,6 +21,7 @@ class Course {
   final List<Review> reviews;
   final double progress;
   final String status; // 'ongoing', 'completed', 'not_started'
+  final DateTime? createdAt;
 
   Course({
     required this.id,
@@ -41,6 +42,7 @@ class Course {
     required this.reviews,
     this.progress = 0.0,
     this.status = 'not_started',
+    this.createdAt,
   });
 
   Course copyWith({
@@ -66,6 +68,7 @@ class Course {
       reviews: reviews,
       status: status ?? this.status,
       progress: progress ?? this.progress,
+      createdAt: createdAt,
     );
   }
 }
@@ -148,6 +151,7 @@ class UserProfile {
   final UserStatus status; // Added status
   final List<String> favoriteCourses;
   final List<String> enrolledCourses;
+  final DateTime? createdAt;
 
   UserProfile({
     required this.id,
@@ -159,12 +163,15 @@ class UserProfile {
     this.status = UserStatus.active,
     required this.favoriteCourses,
     this.enrolledCourses = const [],
+    this.createdAt,
   });
 }
 
 class Enrollment {
   final String id;
   final Course course;
+  final String studentName; // Added for platform activity
+  final String studentAvatar; // Added for platform activity
   final String status; // 'ongoing', 'completed'
   final int progress;
   final List<String> completedLessons;
@@ -174,6 +181,8 @@ class Enrollment {
   Enrollment({
     required this.id,
     required this.course,
+    this.studentName = 'Student',
+    this.studentAvatar = '👤',
     required this.status,
     required this.progress,
     required this.completedLessons,

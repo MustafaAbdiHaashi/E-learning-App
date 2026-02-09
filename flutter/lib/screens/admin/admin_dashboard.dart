@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/app_state.dart';
@@ -125,6 +126,9 @@ class AdminDashboard extends StatelessWidget {
                 TextField(
                   controller: nameController,
                   decoration: const InputDecoration(labelText: 'Name'),
+                  inputFormatters: [
+                    FilteringTextInputFormatter.deny(RegExp(r'[0-9]')),
+                  ],
                 ),
                 const SizedBox(height: 16),
                 TextField(
@@ -250,6 +254,9 @@ class AdminDashboard extends StatelessWidget {
             TextField(
               controller: nameController,
               decoration: const InputDecoration(labelText: 'Teacher Name'),
+              inputFormatters: [
+                FilteringTextInputFormatter.deny(RegExp(r'[0-9]')),
+              ],
             ),
             const SizedBox(height: AppTheme.spacingM),
             TextField(

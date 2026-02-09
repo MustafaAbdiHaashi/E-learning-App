@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/app_state.dart';
@@ -138,9 +139,15 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   labelText: 'Full Name',
                   prefixIcon: Icon(Icons.person_outlined),
                 ),
+                inputFormatters: [
+                  FilteringTextInputFormatter.deny(RegExp(r'[0-9]')),
+                ],
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return 'Please enter your name';
+                  }
+                  if (value.length < 3) {
+                    return 'Name must be at least 3 characters';
                   }
                   return null;
                 },

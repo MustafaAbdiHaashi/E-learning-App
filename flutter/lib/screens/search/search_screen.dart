@@ -4,6 +4,7 @@ import '../../theme/app_theme.dart';
 import '../../utils/app_state.dart';
 import '../../models/course.dart';
 import '../course/course_detail_screen.dart';
+import '../../widgets/course_image.dart';
 
 class SearchScreen extends StatefulWidget {
   final String? initialQuery;
@@ -36,7 +37,7 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     final appState = Provider.of<AppState>(context);
-    final categories = AppState.getMockCategories();
+    final categories = appState.categories;
 
     final filteredCourses = appState.allCourses.where((course) {
       final titleMatch =
@@ -241,10 +242,11 @@ class _SearchScreenState extends State<SearchScreen> {
                         gradient: AppTheme.primaryGradient,
                         borderRadius: BorderRadius.circular(AppTheme.radiusM),
                       ),
-                      child: Center(
-                        child: Text(
-                          course.thumbnail,
-                          style: const TextStyle(fontSize: 40),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(AppTheme.radiusM),
+                        child: CourseImage(
+                          thumbnail: course.thumbnail,
+                          iconSize: 40,
                         ),
                       ),
                     ),

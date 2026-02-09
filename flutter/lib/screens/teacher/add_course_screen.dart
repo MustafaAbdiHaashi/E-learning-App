@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
@@ -136,7 +137,9 @@ class _AddCourseScreenState extends State<AddCourseScreen> {
                     child: DropdownButtonFormField<String>(
                       value: _selectedCategory,
                       decoration: const InputDecoration(labelText: 'Category'),
-                      items: AppState.getMockCategories().map((category) {
+                      items: Provider.of<AppState>(context, listen: false)
+                          .categories
+                          .map((category) {
                         return DropdownMenuItem(
                           value: category.name,
                           child: Text(category.name),
@@ -156,8 +159,16 @@ class _AddCourseScreenState extends State<AddCourseScreen> {
                       controller: _priceController,
                       decoration:
                           const InputDecoration(labelText: 'Price (USD)'),
-                      keyboardType: TextInputType.number,
-                      validator: (v) => v!.isEmpty ? 'Enter price' : null,
+                      keyboardType:
+                          TextInputType.numberWithOptions(decimal: true),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
+                      ],
+                      validator: (v) {
+                        if (v == null || v.isEmpty) return 'Enter price';
+                        if (double.tryParse(v) == null) return 'Invalid price';
+                        return null;
+                      },
                     ),
                   ),
                 ],

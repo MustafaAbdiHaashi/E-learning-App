@@ -8,7 +8,8 @@ const {
     deleteCourse,
     enrollCourse,
     getMyCourses,
-    updateProgress
+    updateProgress,
+    getAllEnrollments
 } = require('../controllers/courseController');
 const { protect, authorize } = require('../middleware/authMiddleware');
 
@@ -17,6 +18,7 @@ router.route('/')
     .post(protect, authorize('teacher', 'admin'), createCourse);
 
 router.get('/my-courses', protect, getMyCourses);
+router.get('/admin/enrollments', protect, authorize('admin'), getAllEnrollments);
 
 router.route('/:id')
     .get(getCourseById)
