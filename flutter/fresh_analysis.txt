@@ -1,0 +1,93 @@
+﻿Analyzing flutter...                                            
+
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_dashboard.dart:83:36 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\admin\admin_dashboard.dart:84:34 - deprecated_member_use
+  error - The named parameter 'padding' isn't defined - lib\screens\admin\admin_dashboard.dart:108:7 - undefined_named_parameter
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\forgot_password_screen.dart:60:50 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\forgot_password_screen.dart:72:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\forgot_password_screen.dart:77:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\forgot_password_screen.dart:119:21 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\otp_verification_screen.dart:96:48 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\otp_verification_screen.dart:108:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\otp_verification_screen.dart:171:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\signin_screen.dart:51:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\signin_screen.dart:56:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\signin_screen.dart:144:17 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\screens\auth\signin_screen.dart:145:29 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\signin_screen.dart:147:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\signin_screen.dart:151:30 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\signin_screen.dart:187:21 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\signin_screen.dart:220:52 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\signup_screen.dart:57:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\signup_screen.dart:62:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\signup_screen.dart:151:17 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\screens\auth\signup_screen.dart:152:29 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\signup_screen.dart:154:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\signup_screen.dart:158:30 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\auth\signup_screen.dart:194:21 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\signup_screen.dart:227:52 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\course\course_detail_screen.dart:67:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\course\course_detail_screen.dart:128:56 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\screens\course\course_detail_screen.dart:169:31 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\course\course_detail_screen.dart:263:35 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\screens\course\course_detail_screen.dart:275:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\course\course_detail_screen.dart:338:11 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\course\course_detail_screen.dart:350:11 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\course\lessons_tab.dart:30:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\course\lessons_tab.dart:76:54 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\screens\course\reviews_tab.dart:77:11 - prefer_const_constructors
+  error - The getter 'ongoingCourses' isn't defined for the type 'AppState' - lib\screens\courses\my_courses_screen.dart:55:37 - undefined_getter
+  error - The getter 'completedCourses' isn't defined for the type 'AppState' - lib\screens\courses\my_courses_screen.dart:56:37 - undefined_getter
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\courses\my_courses_screen.dart:132:49 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\courses\my_courses_screen.dart:159:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\courses\my_courses_screen.dart:198:34 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\screens\courses\my_courses_screen.dart:224:25 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\home\home_screen.dart:40:29 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\home\home_screen.dart:157:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\home\home_screen.dart:224:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\home\home_screen.dart:276:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\home\home_screen.dart:280:24 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\home\home_screen.dart:319:59 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\onboarding\onboarding_screen.dart:125:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\onboarding\onboarding_screen.dart:180:39 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\screens\payment\payment_confirm_screen.dart:73:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\payment\payment_confirm_screen.dart:99:13 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\payment\payment_confirm_screen.dart:119:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\payment\payment_confirm_screen.dart:122:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\payment\payment_screen.dart:146:59 - deprecated_member_use
+   info - 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\payment\payment_screen.dart:180:29 - deprecated_member_use
+   info - 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\payment\payment_screen.dart:181:29 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\payment\payment_screen.dart:204:35 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\screens\payment\payment_screen.dart:216:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\payment\payment_success_screen.dart:101:29 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile\edit_profile_screen.dart:111:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile\edit_profile_screen.dart:152:15 - prefer_const_constructors
+  error - Undefined name 'UserRole' - lib\screens\profile\profile_screen.dart:53:43 - undefined_identifier
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\profile\profile_screen.dart:54:38 - deprecated_member_use
+  error - Undefined name 'UserRole' - lib\screens\profile\profile_screen.dart:55:40 - undefined_identifier
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\profile\profile_screen.dart:56:41 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\profile\profile_screen.dart:57:42 - deprecated_member_use
+  error - Undefined name 'UserRole' - lib\screens\profile\profile_screen.dart:63:45 - undefined_identifier
+  error - Undefined name 'UserRole' - lib\screens\profile\profile_screen.dart:65:42 - undefined_identifier
+  error - Undefined name 'UserRole' - lib\screens\profile\profile_screen.dart:84:36 - undefined_identifier
+  error - Undefined name 'UserRole' - lib\screens\profile\profile_screen.dart:93:43 - undefined_identifier
+  error - Undefined name 'UserRole' - lib\screens\profile\profile_screen.dart:116:43 - undefined_identifier
+  error - The getter 'completedCourses' isn't defined for the type 'AppState' - lib\screens\profile\profile_screen.dart:117:39 - undefined_getter
+  error - Undefined name 'UserRole' - lib\screens\profile\profile_screen.dart:119:43 - undefined_identifier
+  error - Undefined name 'UserRole' - lib\screens\profile\profile_screen.dart:139:30 - undefined_identifier
+  error - Undefined name 'UserRole' - lib\screens\profile\profile_screen.dart:161:30 - undefined_identifier
+  error - Undefined name 'UserRole' - lib\screens\profile\profile_screen.dart:194:30 - undefined_identifier
+warning - Unused import: '../../widgets/course_card.dart' - lib\screens\search\search_screen.dart:6:8 - unused_import
+   info - Use 'const' with the constructor to improve performance - lib\screens\search\search_screen.dart:89:11 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\search\search_screen.dart:91:20 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\search\search_screen.dart:139:11 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\search\search_screen.dart:141:20 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\search\search_screen.dart:176:52 - deprecated_member_use
+  error - Expected an identifier - lib\screens\teacher\add_course_screen.dart:59:71 - missing_identifier
+  error - Invalid constant value - lib\screens\teacher\add_course_screen.dart:59:71 - invalid_constant
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\course_card.dart:39:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\course_card.dart:61:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\course_card.dart:85:49 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\widgets\course_card.dart:162:29 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\course_card.dart:179:58 - deprecated_member_use
+

@@ -1,0 +1,32 @@
+name: elearning_app
+description: A complete e-learning Flutter mobile application
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.2
+  provider: ^6.1.1
+  smooth_page_indicator: ^1.1.0
+  flutter_rating_bar: ^4.0.1
+  file_picker: ^8.0.0
+  video_player: ^2.8.1
+  http: ^1.6.0
+  shared_preferences: ^2.5.4
+  video_player_win: ^3.2.2
+  google_sign_in: ^6.2.1
+  flutter_facebook_auth: ^7.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.13.1
+  flutter_native_splash: ^2.3.5
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

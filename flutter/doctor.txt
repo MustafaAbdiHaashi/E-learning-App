@@ -1,0 +1,15 @@
+﻿Doctor summary (to see all details, run flutter doctor -v):
+[ΓêÜ] Flutter (Channel stable, 3.35.4, on Microsoft Windows [Version 10.0.21996.1], locale en-US)
+[ΓêÜ] Windows Version (11 Pro 64-bit, Dev, 2009)
+[ΓêÜ] Android toolchain - develop for Android devices (Android SDK version 36.1.0)
+[ΓêÜ] Chrome - develop for the web
+[!] Visual Studio - develop Windows apps (Visual Studio Community 2022 17.14.25 (January 2026))
+    X The current Visual Studio installation is incomplete.
+      Please use Visual Studio Installer to complete the installation or reinstall Visual Studio.
+[ΓêÜ] Android Studio (version 2025.2.3)
+[ΓêÜ] VS Code (version unknown)
+    X Unable to determine VS Code version.
+[ΓêÜ] Connected device (3 available)
+[ΓêÜ] Network resources
+
+! Doctor found issues in 1 category.
