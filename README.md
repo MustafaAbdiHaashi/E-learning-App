@@ -1,4 +1,4 @@
-# E-Learning Platform
+# E-Learning App
 
 A full-stack e-learning application built with Flutter for the frontend and Node.js/Express for the backend.
 
